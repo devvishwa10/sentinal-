@@ -1,0 +1,34 @@
+SENTINEL - Gmail Alert Setup (Photo ke sath)
+============================================
+
+1) Gmail account me 2-Step Verification ON karo
+   https://myaccount.google.com/security
+
+2) App Password banao
+   https://myaccount.google.com/apppasswords
+   - App: Mail
+   - Device: Windows Computer (ya Other)
+   - 16-character password copy karo (spaces hata kar paste karo)
+
+3) config.py me ye values set karo:
+
+   ENABLE_EMAIL_ALERT = True
+
+   EMAIL_SENDER   = "aapka@gmail.com"          # jis se mail jayegi
+   EMAIL_PASSWORD = "xxxx xxxx xxxx xxxx"       # App Password (16 chars)
+   EMAIL_RECEIVER = "teacher@gmail.com"         # jahan alert jana hai
+
+4) Program chalao — unattended detect hone par email + photo jayegi.
+
+Optional (password code me na likhna ho):
+PowerShell me env set karo, phir run karo:
+
+   $env:SENTINEL_EMAIL_SENDER="aapka@gmail.com"
+   $env:SENTINEL_EMAIL_PASSWORD="app_password_16_chars"
+   $env:SENTINEL_EMAIL_RECEIVER="receiver@gmail.com"
+   python sentinel_system/main.py --source "video/test.mp.mp4"
+
+Troubleshooting:
+- SMTPAuthenticationError => App Password galat ya 2FA off
+- Email nahi aaya => Spam folder check karo
+- Photo nahi => frame capture fail; terminal me "[AlertSystem] Email error" dekho
